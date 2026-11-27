@@ -1,61 +1,84 @@
-import React from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { GraduationCap, MapPin, Lightbulb, Target } from 'lucide-react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const About = () => {
+gsap.registerPlugin(ScrollTrigger);
+
+const facts = [
+  { icon: GraduationCap, label: 'EDUCATION', title: 'B.Tech · Computer Science', detail: 'Amrita Vishwa Vidyapeetham' },
+  { icon: MapPin, label: 'CAMPUS', title: 'Nagercoil, India', detail: 'School of Computing' },
+  { icon: Lightbulb, label: 'INTERESTS', title: 'Software · AI · Research', detail: 'Building and learning continuously' },
+  { icon: Target, label: 'APPROACH', title: 'Practical problem solving', detail: 'From concept to implementation' },
+];
+
+export default function About() {
+  const sectionRef = useRef(null);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => {
+    if (reduceMotion || !sectionRef.current) return undefined;
+    const context = gsap.context(() => {
+      gsap.fromTo('.about-timeline-fill', { scaleY: 0 }, {
+        scaleY: 1,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: '.about-facts',
+          start: 'top 78%',
+          end: 'bottom 60%',
+          scrub: 0.6,
+        },
+      });
+    }, sectionRef);
+    return () => context.revert();
+  }, [reduceMotion]);
+
   return (
-    <section id="about" className="w-full px-6 lg:px-8 pt-32 relative z-10">
-      <div className="max-w-5xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="text-center md:text-left"
+    <section ref={sectionRef} id="about" className="section-wrap content-section about-section" data-reveal>
+      <motion.div
+        className="section-heading"
+        initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.45 }}
+        transition={{ duration: 0.7 }}
+      >
+        <p className="section-label">01 / ABOUT</p>
+        <h2>A little about <span>me.</span></h2>
+      </motion.div>
+      <div className="about-grid">
+        <motion.div
+          className="about-intro"
+          initial={reduceMotion ? false : { opacity: 0, x: -26 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.75 }}
         >
-          <h2 className="text-3xl md:text-5xl lg:text-6xl font-light text-slate-300 leading-tight md:leading-[1.1] tracking-tight">
-            I am a Computer Science student driven by the desire to solve complex problems and build <span className="font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">impactful software.</span>
-          </h2>
+          <p className="about-lead">I enjoy turning complex ideas into <span>useful, reliable software.</span></p>
+          <p className="body-copy">I’m pursuing Computer Science at Amrita Vishwa Vidyapeetham, Nagercoil Campus. My interests span software engineering, AI/ML, cybersecurity, computer networks and intelligent systems.</p>
+          <p className="body-copy">I learn by building practical applications and exploring research problems: experimenting with technologies and developing projects end-to-end to address real challenges.</p>
+          <div className="education-note">
+            <span className="education-pulse" />
+            <div><small>EDUCATION</small><strong>Computer Science and Engineering</strong><span>Amrita Vishwa Vidyapeetham · Nagercoil</span></div>
+          </div>
         </motion.div>
-
-        <div className="mt-16 md:mt-24 grid md:grid-cols-12 gap-8 md:gap-16">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-4"
-          >
-            <div className="text-sm font-mono text-slate-500 uppercase tracking-widest mb-6">The Journey</div>
-            <p className="text-slate-400 text-lg leading-relaxed font-light">
-              My interest in software engineering sparked from the realization that lines of code could be transformed into scalable, interactive solutions that live on the internet.
-            </p>
-          </motion.div>
-
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-6"
-          >
-            <div className="bg-surface/50 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
-              <div className="text-primary mb-4 text-sm font-mono uppercase tracking-widest">Engineering</div>
-              <p className="text-slate-300 leading-relaxed font-light">
-                Strong proficiency in <span className="text-white font-medium">Python, Java</span>, and modern <span className="text-white font-medium">Web Development</span> stacks.
-              </p>
-            </div>
-            
-            <div className="bg-surface/50 border border-white/5 p-8 rounded-3xl backdrop-blur-sm">
-              <div className="text-secondary mb-4 text-sm font-mono uppercase tracking-widest">Architecture</div>
-              <p className="text-slate-300 leading-relaxed font-light">
-                Deep diving into <span className="text-white font-medium">System Design</span> and <span className="text-white font-medium">Data Structures</span> to build robust architectures.
-              </p>
-            </div>
-          </motion.div>
+        <div className="about-facts">
+          <div className="about-timeline" aria-hidden="true"><span className="about-timeline-fill" /></div>
+          {facts.map(({ icon: Icon, label, title, detail }, index) => (
+            <motion.div
+              className="fact-card"
+              key={label}
+              initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.55, delay: index * 0.1 }}
+            >
+              <span className="fact-icon"><Icon size={19}/></span>
+              <div><small>{label}</small><strong>{title}</strong><p>{detail}</p></div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

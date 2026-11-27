@@ -1,72 +1,115 @@
-import React from 'react';
-import { motion } from 'framer-motion';
 
-const Skills = () => {
-  const categories = [
-    {
-      title: "Programming",
-      skills: ["Python", "Java", "C", "Haskell"]
-    },
-    {
-      title: "Web Development",
-      skills: ["React", "Next.js", "JavaScript", "HTML5", "CSS3", "Tailwind CSS"]
-    },
-    {
-      title: "Core Architecture",
-      skills: ["Data Structures", "Algorithms", "System Design", "DBMS", "OOP", "OS"]
-    },
-    {
-      title: "Ecosystem & Tools",
-      skills: ["Git", "GitHub", "VS Code", "Vite", "Figma"]
-    }
-  ];
+import { motion, useReducedMotion } from 'framer-motion';
+import { Code2, Layers3, BrainCircuit, Wrench, Network, ShieldCheck, Cpu, Languages } from 'lucide-react';
+import {
+  SiPython, SiC, SiJavascript, SiHaskell, SiHtml5, SiCss,
+  SiReact, SiFlask, SiGit, SiGithub, SiDocker
+} from 'react-icons/si';
+import { FaJava } from 'react-icons/fa';
+import { VscCode } from 'react-icons/vsc';
 
+const groups = [
+  {
+    icon: Code2,
+    title: 'Programming Languages',
+    desc: 'Languages used across coursework and projects.',
+    skills: [
+      ['Python', SiPython], ['Java', FaJava], ['C', SiC],
+      ['JavaScript', SiJavascript], ['Haskell', SiHaskell],
+      ['Compiler Design', Languages]
+    ]
+  },
+  {
+    icon: Layers3,
+    title: 'Web & Application Development',
+    desc: 'Building responsive interfaces and web applications.',
+    skills: [
+      ['HTML', SiHtml5], ['CSS', SiCss], ['React', SiReact], ['Flask', SiFlask],
+      ['Software Engineering', Code2]
+    ]
+  },
+  {
+    icon: BrainCircuit,
+    title: 'Computer Science & AI',
+    desc: 'Core foundations, software engineering and intelligent systems.',
+    skills: [
+      ['Machine Learning', BrainCircuit], ['Deep Learning', BrainCircuit],
+      ['Data Structures & Algorithms', Code2], ['Computer Networks', Layers3],
+      ['Database Management Systems', Layers3], ['Distributed Systems', Network],
+      ['Foundations of Cyber Security', ShieldCheck], ['Internet of Things', Cpu]
+    ]
+  },
+  {
+    icon: Wrench,
+    title: 'Tools & Platforms',
+    desc: 'Tools used to develop, test and manage projects.',
+    skills: [['Git', SiGit], ['GitHub', SiGithub], ['Docker', SiDocker], ['VS Code', VscCode]]
+  }
+];
+
+export default function Skills() {
+  const reduceMotion = useReducedMotion();
   return (
-    <section id="skills" className="w-full px-6 lg:px-8 relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-16 md:mb-24 flex flex-col items-center text-center"
-        >
-          <span className="text-secondary font-mono mb-4 text-sm tracking-widest uppercase block">Capabilities</span>
-          <h2 className="text-4xl md:text-6xl font-black tracking-tighter">
-            Technical <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">Arsenal.</span>
-          </h2>
-        </motion.div>
+    <section id="skills" className="section-wrap content-section" data-reveal>
+      <motion.div
+        className="section-heading"
+        initial={reduceMotion ? false : { opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.65 }}
+      >
+        <p className="section-label">02 / TOOLKIT</p>
+        <h2>Tools of the <span>trade.</span></h2>
+        <p className="section-subtitle">
+          A growing toolkit built through coursework, experimentation and hands-on projects.
+        </p>
+      </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {categories.map((category, idx) => (
-            <motion.div
-              key={idx}
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
-              className="glass-card p-8 rounded-3xl relative overflow-hidden group h-full"
-            >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-white/20 to-transparent group-hover:via-primary transition-all duration-500"></div>
-              
-              <h3 className="text-xl font-bold text-white mb-8 tracking-tight">{category.title}</h3>
-              
-              <div className="flex flex-wrap gap-2">
-                {category.skills.map((skill, i) => (
-                  <span 
-                    key={i} 
-                    className="px-3 py-1.5 text-sm font-medium text-slate-300 bg-surface border border-white/5 rounded-lg group-hover:border-white/10 hover:!border-primary hover:!text-white transition-colors cursor-default"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          ))}
-        </div>
+      <div className="skills-grid">
+        {groups.map(({ icon: Icon, title, desc, skills }, groupIndex) => (
+          <motion.article
+            className="skill-card"
+            key={title}
+            data-reveal
+            initial={reduceMotion ? false : { opacity: 0, y: 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ delay: groupIndex * 0.06 }}
+            whileHover={reduceMotion ? undefined : { y: -6, rotateX: 1.5, scale: 1.01 }}
+            style={{ transformPerspective: 900 }}
+          >
+            <div className="skill-card-top">
+              <span className="skill-icon">
+                <Icon size={20} />
+              </span>
+              <span className="skill-count">
+                {String(skills.length).padStart(2, '0')}
+              </span>
+            </div>
+
+            <h3>{title}</h3>
+            <p>{desc}</p>
+
+            <div className="skill-icon-grid">
+              {skills.map(([skill, SkillIcon], skillIndex) => (
+                <motion.div
+                  className="technology-item"
+                  key={skill}
+                  initial={reduceMotion ? false : { opacity: 0, y: 12, scale: 0.96 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ duration: 0.35, delay: groupIndex * 0.04 + skillIndex * 0.055 }}
+                  whileHover={reduceMotion ? undefined : { y: -3, scale: 1.04 }}
+                  data-brand={skill.toLowerCase().replace(/[^a-z]/g, '')}
+                >
+                  <SkillIcon aria-hidden="true" />
+                  <span>{skill}</span>
+                </motion.div>
+              ))}
+            </div>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
-};
-
-export default Skills;
+}

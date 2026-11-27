@@ -1,58 +1,65 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Mail, Heart } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { ArrowUpRight, Mail, Send } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 
-const Footer = () => {
+const contacts = [
+  { label: 'EMAIL', value: 'adhivenkatdhanush@gmail.com', href: 'mailto:adhivenkatdhanush@gmail.com', icon: Mail },
+  { label: 'GITHUB', value: 'github.com/dhanush296', href: 'https://github.com/dhanush296', icon: FaGithub, external: true },
+  { label: 'LINKEDIN', value: 'Connect professionally', href: 'https://www.linkedin.com/in/dhanush-kaparthi-b7029b376/', icon: FaLinkedin, external: true },
+];
+
+export default function Footer() {
+  const reduceMotion = useReducedMotion();
   return (
-    <footer id="contact" className="relative pt-32 pb-12 px-6 lg:px-8 border-t border-white/5 overflow-hidden">
-      {/* Background Glow */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-64 bg-primary/20 blur-[120px] pointer-events-none"></div>
-
-      <div className="max-w-4xl mx-auto text-center relative z-10">
-        <motion.div
-           initial={{ opacity: 0, y: 20 }}
-           whileInView={{ opacity: 1, y: 0 }}
-           viewport={{ once: true }}
-           transition={{ duration: 0.7 }}
-        >
-          <h2 className="text-sm font-mono text-secondary mb-4 tracking-widest uppercase">What's Next?</h2>
-          <h3 className="text-5xl md:text-7xl font-black text-slate-100 mb-8 tracking-tighter">Get In Touch</h3>
-          <p className="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed font-light">
-            I'm currently looking for new opportunities. Whether you have a question, a project idea, or just want to connect, my inbox is always open.
-          </p>
-          
-          <a href="mailto:adhivenkatdhanush@gmail.com" className="group relative inline-flex items-center justify-center px-10 py-5 text-lg font-bold text-background bg-white rounded-full overflow-hidden transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] mb-24">
-            <span className="relative z-10 flex items-center">
-              Say Hello
-              <Mail size={20} className="ml-3 group-hover:rotate-12 transition-transform" />
-            </span>
-          </a>
-        </motion.div>
-
-        <div className="flex justify-between items-center flex-col md:flex-row gap-6 mt-10 border-t border-white/10 pt-10">
-          <div className="flex items-center gap-2">
-            <span className="w-6 h-6 rounded-md bg-gradient-to-br from-primary to-secondary flex items-center justify-center text-xs text-white font-bold">K</span>
-            <span className="text-slate-400 font-bold tracking-tight">KAPARTHI ADHI VENKATA DHANUSH.</span>
-          </div>
-
-
-
-          <div className="flex space-x-4">
-            <a href="https://github.com/dhanush296" target="_blank" rel="noopener noreferrer" className="p-3 bg-surface border border-white/5 rounded-full text-slate-400 hover:text-white hover:border-primary transition-all hover:-translate-y-1">
-              <FaGithub size={18} />
-            </a>
-            <a href="https://www.linkedin.com/in/dhanush-kaparthi-b7029b376/" target="_blank" rel="noopener noreferrer" className="p-3 bg-surface border border-white/5 rounded-full text-slate-400 hover:text-white hover:border-secondary transition-all hover:-translate-y-1">
-              <FaLinkedin size={18} />
-            </a>
-            <a href="mailto:adhivenkatdhanush@gmail.com" className="p-3 bg-surface border border-white/5 rounded-full text-slate-400 hover:text-white hover:border-accent transition-all hover:-translate-y-1">
-              <Mail size={18} />
-            </a>
+    <footer id="contact" className="footer-section" data-reveal>
+      <div className="section-wrap">
+        <div className="footer-card">
+          <motion.div
+            className="footer-copy"
+            initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.35 }}
+            transition={{ duration: 0.7 }}
+          >
+            <p className="section-label">07 / CONTACT</p>
+            <h2><span className="contact-line">Have an idea?</span><br/><span className="contact-line">Let&apos;s build it.</span></h2>
+            <p>I&apos;m always open to meaningful conversations, learning opportunities, collaborations and interesting problems to solve.</p>
+            <motion.a className="button button-primary" href="mailto:adhivenkatdhanush@gmail.com" whileHover={reduceMotion ? undefined : { y: -4 }} whileTap={reduceMotion ? undefined : { scale: 0.98 }}>
+              Start a conversation <Send size={16}/>
+            </motion.a>
+          </motion.div>
+          <div className="footer-links">
+            {contacts.map(({ label, value, href, icon: Icon, external }, index) => (
+              <motion.a
+                key={label}
+                href={href}
+                target={external ? '_blank' : undefined}
+                rel={external ? 'noopener noreferrer' : undefined}
+                initial={reduceMotion ? false : { opacity: 0, x: 20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true, amount: 0.35 }}
+                transition={{ duration: 0.5, delay: index * 0.1 }}
+                whileHover={reduceMotion ? undefined : { x: 6 }}
+              >
+                <Icon size={19}/>
+                <span><small>{label}</small>{value}</span>
+                <ArrowUpRight size={16}/>
+              </motion.a>
+            ))}
           </div>
         </div>
+        <motion.div
+          className="footer-bottom"
+          initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
+          <a className="brand" href="#home"><span className="brand-mark">D</span><span>DHANUSH<span className="brand-dot">.</span></span></a>
+          <p>Designed &amp; built with curiosity. © {new Date().getFullYear()} Dhanush Kaparthi</p>
+          <a href="#home" className="back-top">Back to top ↑</a>
+        </motion.div>
       </div>
     </footer>
   );
-};
-
-export default Footer;
+}

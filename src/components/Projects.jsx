@@ -1,195 +1,186 @@
-import React from 'react';
-import { motion } from 'framer-motion';
-import { Folder } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowUpRight, Blocks, Sprout, BookOpen, MonitorCog, Network, Clapperboard } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-const Projects = () => {
-  const projects = [
-    {
-      title: "AlgoScope",
-      description: "Interactive visualization platform for Design and Analysis of Algorithms. Demonstrates sortings, graph theories, DP with dynamic animations.",
-      techStack: ["JavaScript", "React", "D3.js"],
-      github: "https://github.com/dhanush296/DAA-Algorithm-Visualizer",
-      image: "/Output/DAA_AlgoScope.jpeg",
-      featured: true
-    },
-    {
-      title: "Functional Blockchain Simulator",
-      description: "Simulates block creation, hashing, proof-of-work, and blockchain validation using purely functional programming paradigms.",
-      techStack: ["Haskell", "REST API", "React"],
-      github: "https://github.com/dhanush296/functional-blockchain-simulator-haskell",
-      image: "/Output/Haskell_FBS.jpeg",
-      featured: true
-    },
-    {
-      title: "Ramayana Leadership Framework",
-      description: "An interactive portal analyzing 20+ Ramayana characters and extracting leadership insights using custom ethical frameworks.",
-      techStack: ["JavaScript", "HTML", "CSS"],
-      github: "https://github.com/dhanush296/Battle-of-Traditions.git",
-      image: "/image.png",
-      featured: true
-    },
-    {
-      title: "Arduino Weather Station",
-      description: "A hyperlocal environmental monitoring system built with Arduino hardware for measuring temperature, humidity, and atmospheric data.",
-      techStack: ["C", "Arduino", "Hardware"],
-      github: "https://github.com/dhanush296/Arduino-Based-Digital-Weather-Station-for-Hyperlocal-Environmental-Monitoring.git",
-      image: "/Output/Arduino Weather Station.jpeg",
-      featured: true
-    },
-    {
-      title: "Movie Recommendation App",
-      description: "A web application that curates and recommends movies leveraging external APIs, and features an engaging user interface.",
-      techStack: ["HTML", "CSS", "JavaScript"],
-      github: "https://github.com/dhanush296/Movie-Recommendation-App..git",
-      image: "/Output/FrontEnd_Movie Recomend.jpeg",
-      featured: false
-    },
-    {
-      title: "Travel Planner",
-      description: "Console-based travel planning system built in Java to manage itineraries, budget tracking, and destination routing efficiently.",
-      techStack: ["Java", "OOP", "Scanner"],
-      github: "https://github.com/dhanush296/Travel-Planner.git",
-      image: "/Output/Java_Travel Recomend.jpeg",
-      featured: false
-    },
-    {
-      title: "Logic-Based Movie Recommender",
-      description: "Logic-based recommendation system that suggests films to users based on weighted preference parameters and category matching.",
-      techStack: ["Python", "Pandas", "Logic Models"],
-      github: "https://github.com/dhanush296",
-      image: "/Output/Py_Movie Recomend.jpeg",
-      featured: false
-    },
-    {
-      title: "OS Replacement Algorithms",
-      description: "C implementation of memory management architectures, particularly focusing on OS page replacement algorithms like FIFO, LRU, and Optimal.",
-      techStack: ["C", "GCC", "OS Concepts"],
-      github: "https://github.com/dhanush296",
-      image: "/Output/OS_ Replace Algo.jpeg",
-      featured: false
-    }
-  ];
+gsap.registerPlugin(ScrollTrigger);
+
+const projects = [
+  {
+    title: 'Crop Monitoring System',
+    type: 'AI-Powered Agriculture',
+    description: 'An intelligent crop monitoring platform that combines image analysis, soil assessment and weather information to evaluate crop health and identify potential agricultural risks.',
+    stack: ['Python', 'Flask', 'Machine Learning', 'HTML', 'CSS', 'JavaScript'],
+    image: '/Output/Crop.jpeg',
+    repo: 'https://github.com/dhanush296/crop-monitoring-system',
+    icon: Sprout,
+  },
+  {
+    title: 'NetJourney',
+    type: 'Computer Networks Visualization',
+    description: 'An interactive visual simulator demonstrating how a web request travels from a browser to a server, exploring networking stages and the request-response lifecycle.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'Computer Networks'],
+    image: '/Output/NetJourney.jpeg',
+    repo: 'https://github.com/dhanush296/NetJourney',
+    icon: Network,
+  },
+  {
+    title: 'AlgoScope',
+    type: 'Algorithm Visualization',
+    description: 'An interactive platform for exploring Design and Analysis of Algorithms through visual demonstrations of sorting, graph algorithms and dynamic programming.',
+    stack: ['JavaScript', 'React', 'Algorithms'],
+    image: '/Output/DAA_AlgoScope.jpeg',
+    repo: 'https://github.com/dhanush296/DAA-Algorithm-Visualizer',
+    icon: MonitorCog,
+  },
+  {
+    title: 'Functional Blockchain Simulator',
+    type: 'Blockchain Development',
+    description: 'A blockchain simulation built using functional programming concepts, featuring cryptographic hashing, proof-of-work mining, block validation and an interactive interface.',
+    stack: ['Haskell', 'React', 'Blockchain', 'Cryptography'],
+    image: '/Output/Haskell_FBS.jpeg',
+    repo: 'https://github.com/dhanush296/functional-blockchain-simulator-haskell',
+    icon: Blocks,
+  },
+  {
+    title: 'Ramayana Leadership Framework',
+    type: 'Interactive Knowledge Platform',
+    description: 'An interactive framework exploring leadership principles, decision-making approaches and character traits through the analysis of more than 20 characters from the Ramayana.',
+    stack: ['JavaScript', 'HTML', 'CSS'],
+    image: '/image.png',
+    repo: 'https://github.com/dhanush296/Ramayana-Leadership-Framework',
+    icon: BookOpen,
+  },
+  {
+    title: 'Movie Recommendation System',
+    type: 'Movie Discovery · Frontend',
+    description: 'A movie discovery interface with genre-based browsing, movie recommendations, ratings and a dedicated sign-in experience.',
+    stack: ['HTML', 'CSS', 'JavaScript', 'TMDb API'],
+    image: '/Output/FrontEnd_Movie Recomend.jpeg',
+    repo: 'https://github.com/dhanush296/Pick-and-Flick',
+    icon: Clapperboard,
+  },
+];
+
+function ProjectCard({ project, index, active, onActiveChange }) {
+  const [expanded, setExpanded] = useState(false);
+  const isOpen = active || expanded;
+  const detailsId = `project-details-${index + 1}`;
 
   return (
-    <section id="projects" className="py-24 px-6 lg:px-8 relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="mb-20 flex flex-col items-start"
-        >
-          <span className="text-primary font-mono mb-4 text-sm tracking-widest uppercase">Selected Works</span>
-          <h2 className="text-5xl md:text-7xl font-black tracking-tighter">
-            Featured <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">Projects.</span>
-          </h2>
-        </motion.div>
-
-        {/* Featured Projects Stack */}
-        <div className="space-y-32 mb-32">
-          {projects.filter(p => p.featured).map((project, idx) => (
-            <motion.div 
-              key={idx}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 0.7 }}
-              className={`flex flex-col ${idx % 2 === 1 ? 'lg:flex-row-reverse' : 'lg:flex-row'} gap-12 items-center group`}
-            >
-              {/* Project Image Showcase */}
-              <div className="w-full lg:w-3/5 aspect-video relative rounded-3xl overflow-hidden glass-card neon-border group cursor-pointer">
-                <div className="absolute inset-0 bg-surface/20 z-10 transition-all duration-500 group-hover:bg-transparent"></div>
-                <img 
-                  src={project.image} 
-                  alt={project.title} 
-                  className="w-full h-full object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="w-full lg:w-2/5 flex flex-col">
-                <h3 className="text-3xl md:text-5xl font-bold text-slate-100 mb-6 tracking-tight leading-none group-hover:text-primary transition-colors duration-300">
-                  {project.title}
-                </h3>
-                
-                <div className="bg-surface/80 border border-white/5 p-6 rounded-2xl mb-8 backdrop-blur-md shadow-2xl relative">
-                  <div className="absolute -left-px top-10 bottom-10 w-[2px] bg-gradient-to-b from-primary to-secondary"></div>
-                  <p className="text-slate-300 text-lg leading-relaxed">{project.description}</p>
-                </div>
-
-                <div className="flex flex-wrap gap-3 mb-8">
-                  {project.techStack.map((tech, i) => (
-                    <span key={i} className="text-xs font-mono text-slate-400 px-3 py-1 bg-surface2 rounded-md border border-white/5">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="flex items-center gap-6 text-slate-300">
-                  {project.github && (
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors border border-white/10 px-4 py-2 rounded-full bg-surface2 hover:bg-surface">
-                      <FaGithub size={18} /> <span className="text-sm font-medium">Source Code</span>
-                    </a>
-                  )}
-                </div>
-              </div>
-            </motion.div>
-          ))}
+    <article
+      className={`project-card ${isOpen ? 'is-open' : ''}`}
+      data-reveal
+      onPointerEnter={event => {
+        if (event.pointerType === 'mouse') onActiveChange(index);
+      }}
+      onPointerLeave={event => {
+        if (event.pointerType === 'mouse' && !event.currentTarget.matches(':focus-within')) onActiveChange(null);
+      }}
+      onFocusCapture={() => onActiveChange(index)}
+      onBlurCapture={event => {
+        if (!event.currentTarget.contains(event.relatedTarget)) onActiveChange(null);
+      }}
+    >
+      <button
+        className="project-summary"
+        type="button"
+        aria-expanded={isOpen}
+        aria-controls={detailsId}
+        onClick={() => {
+          if (expanded) {
+            setExpanded(false);
+            onActiveChange(null);
+          } else {
+            setExpanded(true);
+          }
+        }}
+      >
+        <span className="project-index">0{index + 1}</span>
+        <span className="project-summary-title">{project.title}</span>
+        <span className="project-summary-action">
+          {expanded ? 'Hide details' : 'Know more'} <ArrowUpRight size={15} />
+        </span>
+      </button>
+      <div className="project-details" id={detailsId} aria-hidden={!isOpen} inert={!isOpen}>
+        <div className="project-media">
+          {project.image && <img src={project.image} alt={`${project.title} preview`} loading="lazy" decoding="async" />}
+          <span className="project-image-caption">{project.type}</span>
         </div>
-
-        {/* Other Projects Grid */}
-        <div className="pt-20 border-t border-white/10">
-          <div className="flex justify-between items-end mb-12">
-            <h3 className="text-3xl font-bold tracking-tight text-slate-200">Other <span className="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-primary">Explorations</span></h3>
-            <a href="https://github.com/dhanush296" target="_blank" rel="noopener noreferrer" className="text-sm font-mono text-slate-400 hover:text-primary transition-colors">
-              View full archive →
+        <div className="project-info">
+          <p className="project-type">{project.type}</p>
+          <p className="project-description">{project.description}</p>
+          <div className="project-tags">{project.stack.map(tag => <span key={tag}>{tag}</span>)}</div>
+          {project.repo && (
+            <a className="project-link" href={project.repo} target="_blank" rel="noopener noreferrer">
+              <FaGithub size={16}/> View source code <ArrowUpRight size={15}/>
             </a>
-          </div>
-          
-          <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
-            {projects.filter(p => !p.featured).map((project, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.1 }}
-                className="bg-surface/30 border border-white/5 hover:border-white/20 rounded-3xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-2 hover:bg-surface/50 shadow-xl"
-              >
-                <div className="h-48 w-full relative overflow-hidden border-b border-white/5">
-                  <div className="absolute inset-0 bg-surface/20 z-10 transition-all duration-500 group-hover:bg-transparent"></div>
-                  <img 
-                    src={project.image} 
-                    alt={project.title} 
-                    className="w-full h-full object-cover object-center scale-105 group-hover:scale-100 transition-transform duration-700 ease-out"
-                  />
-                </div>
-                
-                <div className="p-8 flex flex-col flex-grow">
-                  <div className="flex justify-between items-start mb-4">
-                    <h4 className="text-2xl font-bold text-slate-100 group-hover:text-secondary transition-colors leading-snug">{project.title}</h4>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-slate-400 hover:text-white transition-colors bg-surface2 p-2 rounded-full border border-white/5">
-                      <FaGithub size={18} />
-                    </a>
-                  </div>
-                  
-                  <p className="text-slate-400 text-sm mb-8 flex-grow leading-relaxed">{project.description}</p>
-                  
-                  <ul className="flex flex-wrap gap-2 text-xs font-mono text-slate-500 mt-auto">
-                    {project.techStack.map((tech, i) => (
-                      <li key={i} className="px-3 py-1 bg-surface2 border border-white/5 rounded-full">{tech}</li>
-                    ))}
-                  </ul>
-                </div>
-              </motion.div>
-            ))}
-          </div>
+          )}
         </div>
+      </div>
+    </article>
+  );
+}
+
+export default function Projects() {
+  const gridRef = useRef(null);
+  const [activeProject, setActiveProject] = useState(null);
+
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const mobile = window.matchMedia('(max-width: 760px)').matches;
+    if (reduceMotion || mobile || !gridRef.current) return undefined;
+
+    const cards = [...gridRef.current.querySelectorAll('.project-card')];
+    const context = gsap.context(() => {
+      gsap.set(cards, { transformPerspective: 1400, transformOrigin: 'center 70%' });
+      cards.forEach((card, index) => {
+        gsap.fromTo(card,
+          { opacity: 0.15, z: -420, y: 90, rotateX: 12, rotateY: index % 2 ? 5 : -5, scale: 0.92 },
+          {
+            opacity: 1, z: 0, y: 0, rotateX: 0, rotateY: 0, scale: 1,
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              end: 'top 48%',
+              scrub: 0.8,
+            },
+          }
+        );
+      });
+    }, gridRef);
+
+    return () => context.revert();
+  }, []);
+
+  useEffect(() => {
+    const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 550);
+    return () => window.clearTimeout(refreshTimer);
+  }, [activeProject]);
+
+  return (
+    <section id="projects" className="section-wrap content-section" data-reveal>
+      <div className="section-heading">
+        <p className="section-label">03 / SELECTED WORK</p>
+        <h2>Things I've <span>built.</span></h2>
+        <p className="section-subtitle">Hover, focus or tap a project title to see its preview, summary and source link.</p>
+      </div>
+      <div className="projects-grid" ref={gridRef}>
+        {projects.map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            active={activeProject === index}
+            onActiveChange={setActiveProject}
+          />
+        ))}
+      </div>
+      <div className="projects-footer" data-reveal>
+        <p>Want to explore more experiments and prototypes?</p>
+        <a className="text-link" href="https://github.com/dhanush296" target="_blank" rel="noopener noreferrer">Explore all repositories <ArrowUpRight size={16}/></a>
       </div>
     </section>
   );
-};
-
-export default Projects;
+}
